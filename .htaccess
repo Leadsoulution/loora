@@ -18,8 +18,8 @@ ErrorDocument 404 /404.html
   RewriteRule ^api/(_lib|config)\.php$ - [F,L]
   RewriteRule ^_data(/|$) - [F,L]
 
-  # Pas de page d'accueil : on va directement au premier produit
-  RewriteRule ^$ produit/bague-aube/ [R=302,L]
+  # Ancienne adresse du dashboard : introuvable (le dashboard est sur /amine)
+  RewriteRule ^admin(/.*)?$ - [R=404,L]
 
   # Fiches produit : la page HTML avec le contenu enregistré déjà inclus
   RewriteRule ^produit/([a-z0-9-]+)/?$ api/page.php?slug=$1 [L,QSA]
