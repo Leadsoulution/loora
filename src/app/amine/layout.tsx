@@ -11,6 +11,6 @@ const jost = Jost({
   subsets: ["latin"],
 });
 
-export default function AdminLayout({ children }: LayoutProps<"/admin">) {
+export default function AdminLayout({ children }: LayoutProps<"/amine">) {
   return <div className={`${bodoni.variable} ${jost.variable} admin-fonts flex min-h-full flex-1 flex-col`}>{children}</div>;
 }

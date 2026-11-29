@@ -3,7 +3,7 @@ import { Cairo } from "next/font/google";
 import "./globals.css";
 
 // Police des fiches produit en arabe (police variable : un seul fichier pour toutes les graisses).
-// Les polices du dashboard sont chargées dans app/admin/layout.tsx.
+// Les polices du dashboard sont chargées dans app/amine/layout.tsx.
 const cairo = Cairo({
   variable: "--font-cairo",
   // Seul l'arabe est préchargé (laisse la bande passante à la photo) ; le latin (« DH », chiffres) suit à la demande

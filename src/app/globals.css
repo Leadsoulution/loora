@@ -15,7 +15,7 @@ html {
   scroll-behavior: smooth;
 }
 
-/* Polices du dashboard (variables définies dans app/admin/layout.tsx) */
+/* Polices du dashboard (variables définies dans app/amine/layout.tsx) */
 .admin-fonts {
   --font-display: var(--font-bodoni), "Didot", serif;
   --font-sans: var(--font-jost), system-ui, sans-serif;

@@ -1,4 +1,4 @@
-// Modèle du contenu modifiable depuis le dashboard (/admin).
+// Modèle du contenu modifiable depuis le dashboard (/amine).
 // Ce fichier ne dépend pas du système de fichiers : utilisable côté client et serveur.
 
 import { OFFERS, offerTotal, PRODUCTS, RING_SIZES, type Product } from "./products";

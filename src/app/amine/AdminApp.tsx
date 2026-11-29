@@ -147,7 +147,7 @@ export function AdminApp() {
             </NavButton>
           </nav>
           <div className="ml-auto flex items-center gap-2">
-            <Link href="/" target="_blank" className="hidden text-[13px] text-muted hover:text-ink sm:inline">
+            <Link href={`/produit/${PRODUCTS[0].slug}/`} target="_blank" className="hidden text-[13px] text-muted hover:text-ink sm:inline">
               Voir le site ↗
             </Link>
             <Button variant="ghost" onClick={logout}>

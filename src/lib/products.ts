@@ -34,7 +34,7 @@ export const METAL_LABEL: Record<Metal, string> = {
   rose: "Acier inoxydable or rose",
 };
 
-/** Les produits du site. Textes, prix et photos se modifient dans le dashboard (/admin). */
+/** Les produits du site. Textes, prix et photos se modifient dans le dashboard (/amine). */
 export const PRODUCTS: Product[] = [
   { slug: "bague-aube", name: "Aube", category: "bagues", metal: "or", stone: "saphir", price: 420, compareAt: 590 },
   { slug: "collier-lune-dor", name: "Lune d'Or", category: "colliers", metal: "or", stone: "perle", price: 340, compareAt: 450 },
