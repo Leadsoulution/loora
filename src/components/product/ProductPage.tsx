@@ -13,6 +13,7 @@ import { MoodView } from "./mood/MoodView";
 import { LuxeView } from "./luxe/LuxeView";
 import { OnyxView } from "./onyx/OnyxView";
 import { RoseView } from "./rose/RoseView";
+import { SproutView } from "./sprout/SproutView";
 
 export type ProductPageData = { logo: Logo; theme: Theme; content: ProductContent; pixels: Pixels };
 
@@ -66,6 +67,7 @@ export function ProductPage({ slug, initial }: { slug: string; initial?: Product
 
 /** Corps de la fiche selon le design choisi dans le dashboard */
 export function ProductBody({ product, content, theme }: { product: Product; content: ProductContent; theme: Theme }) {
+  if (content.design === "sprout") return <SproutView product={product} content={content} />;
   if (content.design === "luxe") return <LuxeView product={product} content={content} />;
   if (content.design === "onyx") return <OnyxView product={product} content={content} />;
   if (content.design === "mood") return <MoodView product={product} content={content} />;

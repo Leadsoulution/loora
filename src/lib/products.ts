@@ -41,6 +41,8 @@ export const PRODUCTS: Product[] = [
   { slug: "boucles-goutte", name: "Goutte", category: "boucles", metal: "or", stone: "rubis", price: 310, compareAt: 420 },
   { slug: "magic-heart", name: "Magic Heart", category: "colliers", metal: "argent", stone: "none", price: 199, compareAt: 299 },
   { slug: "snlmen", name: "Onyx Men", category: "colliers", metal: "argent", stone: "onyx", price: 199, compareAt: 299 },
+  // Pas un bijou : la catégorie ne sert qu'à l'illustration de secours, le type affiché vient du dashboard
+  { slug: "smart-plant", name: "Smart Plant", category: "colliers", metal: "argent", stone: "none", price: 250, compareAt: 350 },
 ];
 
 export const RING_SIZES = [48, 50, 52, 54, 56, 58];
