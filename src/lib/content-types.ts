@@ -179,6 +179,10 @@ export type ProductContent = {
   sku: string;
   /** Nom exact du produit dans le catalogue Orderly : c'est par ce nom qu'Orderly reconnaît le produit */
   orderlyName: string;
+  /** Image animée (WebP / GIF) affichée en grand sous la galerie, comme une vidéo (vide = rien) */
+  video: string;
+  /** true = la page commence sans l'en-tête du logo LOORA */
+  hideHeader: boolean;
 };
 
 export type ProductDesign = "classic" | "rose" | "mood" | "onyx" | "luxe" | "sprout";
@@ -359,6 +363,8 @@ export function defaultProductContent(product: Product): ProductContent {
     design: "classic",
     sku: "",
     orderlyName: "",
+    video: "",
+    hideHeader: false,
     fields: DEFAULT_FIELDS.map((f) => ({ ...f })),
     sticky: { ...DEFAULT_STICKY },
     sections: [
@@ -625,6 +631,8 @@ export function cleanStore(raw: unknown): Store {
       sku: str(p.sku, 40).replace(/[^\w.-]/g, ""),
       // Une virgule couperait le produit en deux lignes dans Orderly
       orderlyName: str(p.orderlyName, 120).replace(/[\s,]+/g, " ").trim(),
+      video: upload(p.video),
+      hideHeader: p.hideHeader === true,
     };
   }
   const logo = cleanLogo(input.logo ?? {});

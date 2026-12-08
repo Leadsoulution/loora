@@ -57,7 +57,7 @@ export function ProductPage({ slug, initial }: { slug: string; initial?: Product
 
   return (
     <>
-      <LogoHeader logo={data.logo} />
+      {!data.content.hideHeader && <LogoHeader logo={data.logo} />}
       <main className="flex-1 bg-white">
         <ProductBody product={product} content={data.content} theme={data.theme} />
       </main>

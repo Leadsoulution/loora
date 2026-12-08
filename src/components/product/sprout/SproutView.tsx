@@ -82,6 +82,11 @@ export function SproutView({ product, content }: { product: Product; content: Pr
                 ))}
               </div>
             )}
+            {content.video && (
+              <div className="sp-video">
+                <Media src={content.video} art={art} alt={`${content.type} ${content.name}`} />
+              </div>
+            )}
           </div>
 
           <div className="sp-buy">

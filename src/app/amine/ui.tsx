@@ -28,12 +28,20 @@ async function toWebp(bitmap: ImageBitmap, max: number, quality: number): Promis
 
 /**
  * Envoie une image : compressée en WebP (1600 px max) avec ses variantes 800 px et 240 px,
- * pour des pages rapides sur téléphone. GIF et navigateurs sans WebP : envoyée telle quelle.
+ * pour des pages rapides sur téléphone. Images animées et navigateurs sans WebP : envoyée telle quelle.
  */
+/** WebP ou PNG animé : on cherche leur bloc d'animation au début du fichier */
+async function isAnimated(file: File) {
+  if (file.type === "image/gif") return true;
+  if (!/^image\/(webp|png)$/.test(file.type)) return false;
+  const head = new TextDecoder("latin1").decode(await file.slice(0, 256 * 1024).arrayBuffer());
+  return head.includes("ANIM") || head.includes("acTL");
+}
+
 export async function uploadImage(file: File): Promise<string> {
   const body = new FormData();
   let main: Blob = file;
-  if (file.type !== "image/gif") {
+  if (!(await isAnimated(file))) {
     try {
       const bitmap = await createImageBitmap(file);
       const [full, medium, thumb] = [

@@ -75,7 +75,17 @@ export function ProductEditor({
           <StickyCard sticky={value.sticky} onChange={(sticky) => set("sticky", sticky)} />
         </div>
       )}
-      {tab === "gallery" && <GalleryTab images={value.images} onChange={(images) => set("images", images)} art={art} />}
+      {tab === "gallery" && (
+        <div className="space-y-5">
+          <GalleryTab images={value.images} onChange={(images) => set("images", images)} art={art} />
+          <Card
+            title="Vidéo sous la galerie"
+            hint="Une image animée (GIF ou WebP animé), affichée en grand sous les photos comme une vidéo. Design « Sprout » pour l'instant."
+          >
+            <ImagePicker value={value.video} onChange={(video) => set("video", video)} art={art} />
+          </Card>
+        </div>
+      )}
       {tab === "sections" && (
         <SectionsTab sections={value.sections} onChange={(sections) => set("sections", sections)} art={art} />
       )}
@@ -98,6 +108,10 @@ function InfosTab({
       <Card title="Design de la page">
         <Segmented value={value.design} options={PRODUCT_DESIGNS} onChange={(d) => set("design", d)} />
         <p className="text-[12px] text-muted">{design.hint}</p>
+        <label className="flex cursor-pointer items-center gap-2 text-[14px] font-medium">
+          <input type="checkbox" checked={value.hideHeader} onChange={(e) => set("hideHeader", e.target.checked)} />
+          Masquer l&apos;en-tête (logo LOORA) sur cette page
+        </label>
       </Card>
 
       <Card title="Produit dans Orderly">
