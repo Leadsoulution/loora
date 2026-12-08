@@ -1,8 +1,8 @@
 :HL["/_next/static/chunks/30-xnovrh48-x.css","style"]
 :HL["/_next/static/media/4fb4363ca5982ca4-s.p.40_3w74kn95bo.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-:HL["/_next/static/chunks/00ucbkr1k1d42.css","style"]
+:HL["/_next/static/chunks/0nt8sybnvktc8.css","style"]
 4:[["children",{"s":"__PAGE__","h":160}]]
 3:[["children",{"s":{"n":"slug","t":"d","k":"smart-plant","s":[]},"h":65632,"c":"$Q4"}]]
 2:[["children",{"s":"s","h":131168,"c":"$Q3"}]]
 1:[["children",{"s":"(site)","h":131168,"c":"$Q2"}]]
-0:{"b":"bd5de9e4c0206788f5d4b76b7b502f903e7df9ca","t":{"t":{"s":"","h":131152,"c":"$Q1"}}}
+0:{"b":"fa920722aa350197a25e1aa96f6a01d4015f1c44","t":{"t":{"s":"","h":131152,"c":"$Q1"}}}
