@@ -79,8 +79,8 @@ export function ProductEditor({
         <div className="space-y-5">
           <GalleryTab images={value.images} onChange={(images) => set("images", images)} art={art} />
           <Card
-            title="Vidéo sous la galerie"
-            hint="Une image animée (GIF ou WebP animé), affichée en grand sous les photos comme une vidéo. Design « Sprout » pour l'instant."
+            title="Vidéo sous le formulaire"
+            hint="Une image animée (GIF ou WebP animé), affichée en grand sous le formulaire de commande, comme une vidéo. Design « Sprout » pour l'instant."
           >
             <ImagePicker value={value.video} onChange={(video) => set("video", video)} art={art} />
           </Card>

@@ -179,7 +179,7 @@ export type ProductContent = {
   sku: string;
   /** Nom exact du produit dans le catalogue Orderly : c'est par ce nom qu'Orderly reconnaît le produit */
   orderlyName: string;
-  /** Image animée (WebP / GIF) affichée en grand sous la galerie, comme une vidéo (vide = rien) */
+  /** Image animée (WebP / GIF) affichée en grand sous le formulaire, comme une vidéo (vide = rien) */
   video: string;
   /** true = la page commence sans l'en-tête du logo LOORA */
   hideHeader: boolean;
