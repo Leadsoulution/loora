@@ -1,8 +1,8 @@
 :HL["/_next/static/chunks/30-xnovrh48-x.css","style"]
 :HL["/_next/static/media/4fb4363ca5982ca4-s.p.40_3w74kn95bo.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-:HL["/_next/static/chunks/0nt8sybnvktc8.css","style"]
+:HL["/_next/static/chunks/0-ui25qtfmiy_.css","style"]
 4:[["children",{"s":"__PAGE__","h":160}]]
 3:[["children",{"s":{"n":"slug","t":"d","k":"collier-lune-dor","s":[]},"h":65632,"c":"$Q4"}]]
 2:[["children",{"s":"s","h":131168,"c":"$Q3"}]]
 1:[["children",{"s":"(site)","h":131168,"c":"$Q2"}]]
-0:{"b":"34d4e3ce89d2009d3bcdb09fdbc9a619289e7981","t":{"t":{"s":"","h":131152,"c":"$Q1"}}}
+0:{"b":"429521a0ba830df7ae4cf661577b85b008cc794b","t":{"t":{"s":"","h":131152,"c":"$Q1"}}}
