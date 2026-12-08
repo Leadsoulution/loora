@@ -153,7 +153,9 @@ export function SproutView({ product, content }: { product: Product; content: Pr
         <div className={`sp-sticky ${content.sticky.where === "all" ? "sp-sticky--all" : ""}`}>
           {content.sticky.showText && (
             <span className="sp-sticky-txt">
-              <b>{content.name}</b>
+              <b>
+                {content.type} {content.name}
+              </b>
               {dh(offer.price)}
             </span>
           )}
