@@ -43,6 +43,7 @@ export const PRODUCTS: Product[] = [
   { slug: "snlmen", name: "Onyx Men", category: "colliers", metal: "argent", stone: "onyx", price: 199, compareAt: 299 },
   // Pas un bijou : la catégorie ne sert qu'à l'illustration de secours, le type affiché vient du dashboard
   { slug: "smart-plant", name: "Smart Plant", category: "colliers", metal: "argent", stone: "none", price: 250, compareAt: 350 },
+  { slug: "turbo-view-pro", name: "Turbo View Pro", category: "colliers", metal: "argent", stone: "none", price: 399, compareAt: 599 },
 ];
 
 export const RING_SIZES = [48, 50, 52, 54, 56, 58];
