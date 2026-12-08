@@ -48,7 +48,7 @@ export const PRODUCT_AR: Record<string, { tagline: string; description: string }
   },
   "smart-plant": {
     tagline: "نبتتك كتقول ليك شنو بغات",
-    description: "أصيص ذكي بشاشة صغيرة كتبيّن حالة النبتة ديالك: عطشانة، محتاجة الضو، بردانة ولا فرحانة.",
+    description: "عصا صغيرة بشاشة كتغرسها فالتربة حدا نبتتك، وكتبيّن ليك حالتها: عطشانة، محتاجة الضو، بردانة ولا فرحانة.",
   },
   "magic-heart": {
     tagline: "يتغيّر لونه مع حرارتكِ",

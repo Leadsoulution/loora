@@ -11,7 +11,7 @@ import { useOrderForm } from "../useOrderForm";
 import "./sprout.css";
 
 // Design « Sprout » (clair, menthe, joyeux) pour les objets qui « parlent » : le pot qui montre
-// l'humeur de la plante. Textes, offres, photos et sections viennent du dashboard ;
+// l'humeur de la plante (capteur planté dans la terre). Textes, offres, photos et sections viennent du dashboard ;
 // seuls ces textes fixes et les 4 statuts animés appartiennent au design.
 const TOP = "🌱 توصيل مجاني لجميع المدن · الدفع عند الاستلام";
 const FORM_TITLE = "اطلب دابا وخلّص فاش توصلك";
@@ -25,7 +25,7 @@ const PLACEHOLDERS: Record<string, string> = {
 };
 const CARD_ICONS = ["💧", "☀️", "🌡️", "😊", "🔋", "🎁"];
 
-/** Les 4 humeurs que le pot affiche, avec leur animation et ce qu'il faut faire */
+/** Les 4 humeurs que le capteur affiche, avec leur animation et ce qu'il faut faire */
 const MOODS = [
   { id: "soif", color: "#ff8a3d", soft: "#fff1e6", name: "عطشانة", tip: "التربة ناشفة: الوقت باش تسقيها." },
   { id: "sombre", color: "#7c4ddb", soft: "#f1eafd", name: "محتاجة الضو", tip: "البلاصة مظلمة بزاف: قرّبها من الشرجم." },

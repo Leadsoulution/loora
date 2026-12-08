@@ -192,7 +192,7 @@ export const PRODUCT_DESIGNS: { value: ProductDesign; label: string; hint: strin
     hint: "Page sombre aux reflets changeants, avec un sélecteur de température : pour les bijoux qui changent de couleur",
   },
   { value: "onyx", label: "Noir « Onyx »", hint: "Page noir et argent, style magazine homme : offres en tableau, lookbook qui défile" },
-  { value: "sprout", label: "Sprout (plante)", hint: "Page claire vert menthe : les 4 humeurs du pot animées (soif, lumière, froid, content)" },
+  { value: "sprout", label: "Sprout (plante)", hint: "Page claire vert menthe : les 4 humeurs du capteur animées (soif, lumière, froid, content)" },
   { value: "luxe", label: "Luxe clair", hint: "Page ivoire, noir et or, style boutique de luxe : galerie à glisser, offres élégantes" },
 ];
 
