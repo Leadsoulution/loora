@@ -6,4 +6,4 @@
 :HL["/_next/static/media/dcfedef55b10026d-s.p.40m0sdlh8l0dz.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"amine","h":96,"c":"$Q2"}]]
-0:{"b":"fa920722aa350197a25e1aa96f6a01d4015f1c44","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"34d4e3ce89d2009d3bcdb09fdbc9a619289e7981","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
