@@ -1,9 +1,9 @@
-:HL["/_next/static/chunks/2o0bn990mbcxu.css","style"]
+:HL["/_next/static/chunks/2caqrlvpkc81f.css","style"]
 :HL["/_next/static/media/4fb4363ca5982ca4-s.p.40_3w74kn95bo.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-:HL["/_next/static/chunks/0-ui25qtfmiy_.css","style"]
+:HL["/_next/static/chunks/1rq8hdm7n11g2.css","style"]
 :HL["/_next/static/chunks/0-dpv8tuc6vlt.css","style"]
 4:[["children",{"s":"__PAGE__","h":160}]]
 3:[["children",{"s":{"n":"slug","t":"d","k":"bague-aube","s":[]},"h":65632,"c":"$Q4"}]]
 2:[["children",{"s":"s","h":131168,"c":"$Q3"}]]
 1:[["children",{"s":"(site)","h":131168,"c":"$Q2"}]]
-0:{"b":"1a80c7e99bbf1c43a1a603554d0a2d7d134290a0","t":{"t":{"s":"","h":131152,"c":"$Q1"}}}
+0:{"b":"b28cc16c9f78f4ded9dfe481fa3694c569b2edaf","t":{"t":{"s":"","h":131152,"c":"$Q1"}}}
