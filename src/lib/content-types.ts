@@ -185,7 +185,7 @@ export type ProductContent = {
   hideHeader: boolean;
 };
 
-export type ProductDesign = "classic" | "rose" | "mood" | "onyx" | "luxe" | "sprout" | "vision";
+export type ProductDesign = "classic" | "rose" | "mood" | "onyx" | "luxe" | "sprout" | "vision" | "sweet";
 
 export const PRODUCT_DESIGNS: { value: ProductDesign; label: string; hint: string }[] = [
   { value: "classic", label: "Classique", hint: "Fiche LOORA aux couleurs du thème" },
@@ -197,6 +197,7 @@ export const PRODUCT_DESIGNS: { value: ProductDesign; label: string; hint: strin
   },
   { value: "onyx", label: "Noir « Onyx »", hint: "Page noir et argent, style magazine homme : offres en tableau, lookbook qui défile" },
   { value: "sprout", label: "Sprout (plante)", hint: "Page claire vert menthe : les 4 humeurs du capteur animées (soif, lumière, froid, content)" },
+  { value: "sweet", label: "Sweet (parfum)", hint: "Page rose fraise et crème : galerie, offres, formulaire, vidéos, onglets, vitrine, frise, comparatif" },
   { value: "vision", label: "Vision (tech)", hint: "Page noir, blanc et gris, style technologie premium : galerie à glisser, lots, grille des fonctions" },
   { value: "luxe", label: "Luxe clair", hint: "Page ivoire, noir et or, style boutique de luxe : galerie à glisser, offres élégantes" },
 ];
@@ -628,7 +629,7 @@ export function cleanStore(raw: unknown): Store {
       fields: cleanFields(p.fields),
       sticky: cleanSticky(p.sticky),
       sections: Array.isArray(p.sections) ? p.sections.slice(0, 20).map(cleanSection) : base.sections,
-      design: pick<ProductDesign>(p.design, ["classic", "rose", "mood", "onyx", "luxe", "sprout", "vision"], "classic"),
+      design: pick<ProductDesign>(p.design, ["classic", "rose", "mood", "onyx", "luxe", "sprout", "vision", "sweet"], "classic"),
       sku: str(p.sku, 40).replace(/[^\w.-]/g, ""),
       // Une virgule couperait le produit en deux lignes dans Orderly
       orderlyName: str(p.orderlyName, 120).replace(/[\s,]+/g, " ").trim(),
