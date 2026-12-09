@@ -52,6 +52,36 @@ export function ProductEditor({
 
   return (
     <div>
+      <button
+        type="button"
+        role="switch"
+        aria-checked={value.hideHeader}
+        onClick={() => set("hideHeader", !value.hideHeader)}
+        className={`mb-4 flex w-full items-center justify-between gap-4 rounded-xl border px-4 py-3 text-left transition ${
+          value.hideHeader ? "border-ink bg-ink text-ivory" : "border-ink/10 bg-white text-ink hover:border-ink/30"
+        }`}
+      >
+        <span>
+          <span className="block text-[14px] font-semibold">
+            {value.hideHeader ? "En-tête masqué sur cette page" : "Masquer l'en-tête sur cette page"}
+          </span>
+          <span className={`block text-[12px] ${value.hideHeader ? "text-ivory/70" : "text-muted"}`}>
+            {value.hideHeader
+              ? "La page commence directement par le produit, sans le logo LOORA. Cliquez pour le réafficher."
+              : "Le logo LOORA est affiché en haut de la page produit. Cliquez pour le masquer."}
+          </span>
+        </span>
+        <span
+          className={`relative h-6 w-11 shrink-0 rounded-full transition ${value.hideHeader ? "bg-emerald-500" : "bg-ink/20"}`}
+        >
+          <span
+            className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-all ${
+              value.hideHeader ? "left-[22px]" : "left-0.5"
+            }`}
+          />
+        </span>
+      </button>
+
       <div className="mb-6 flex gap-1 rounded-xl border border-ink/10 bg-white p-1">
         {tabs.map((t) => (
           <button
@@ -108,10 +138,6 @@ function InfosTab({
       <Card title="Design de la page">
         <Segmented value={value.design} options={PRODUCT_DESIGNS} onChange={(d) => set("design", d)} />
         <p className="text-[12px] text-muted">{design.hint}</p>
-        <label className="flex cursor-pointer items-center gap-2 text-[14px] font-medium">
-          <input type="checkbox" checked={value.hideHeader} onChange={(e) => set("hideHeader", e.target.checked)} />
-          Masquer l&apos;en-tête (logo LOORA) sur cette page
-        </label>
       </Card>
 
       <Card title="Produit dans Orderly">
