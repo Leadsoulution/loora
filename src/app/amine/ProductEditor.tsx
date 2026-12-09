@@ -138,6 +138,23 @@ function InfosTab({
       <Card title="Design de la page">
         <Segmented value={value.design} options={PRODUCT_DESIGNS} onChange={(d) => set("design", d)} />
         <p className="text-[12px] text-muted">{design.hint}</p>
+        <div className="flex flex-wrap items-center gap-3">
+          <span className="text-[14px] font-medium">Langue de la page</span>
+          <Segmented
+            value={value.lang}
+            options={[
+              { value: "ar", label: "Arabe" },
+              { value: "fr", label: "Français" },
+            ]}
+            onChange={(lang) => set("lang", lang)}
+          />
+        </div>
+        {value.lang === "fr" && value.design !== "sprout" && (
+          <p className="text-[12px] text-amber-700">
+            Le français n&apos;est disponible qu&apos;avec le design « Sprout » pour l&apos;instant : avec ce design, les
+            textes fixes de la page restent en arabe.
+          </p>
+        )}
       </Card>
 
       <Card title="Produit dans Orderly">

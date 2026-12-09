@@ -58,6 +58,10 @@ export const PRODUCT_AR: Record<string, { tagline: string; description: string }
     tagline: "نبتتك كتقول ليك شنو بغات",
     description: "عصا صغيرة بشاشة كتغرسها فالتربة حدا نبتتك، وكتبيّن ليك حالتها: عطشانة، محتاجة الضو، بردانة ولا فرحانة.",
   },
+  "smart-plant-fr": {
+    tagline: "Votre plante vous dit ce dont elle a besoin",
+    description: "Un petit capteur à écran que l'on plante dans la terre, à côté de votre plante : il affiche son humeur.",
+  },
   "magic-heart": {
     tagline: "يتغيّر لونه مع حرارتكِ",
     description: "قلب لامع على سلسلة فضية، يتبدّل لونه بين الأزرق والوردي والأخضر والبنفسجي حسب حرارة جسمكِ والجو من حولكِ.",

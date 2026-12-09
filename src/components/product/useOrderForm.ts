@@ -11,6 +11,25 @@ import type { Product } from "@/lib/products";
 
 export const PHONE_ERROR = "المرجو إدخال رقم هاتف مغربي صحيح (مثال: 0612345678)";
 
+/** Messages en français pour les pages en français (le serveur et la validation répondent en arabe) */
+const FR_ERRORS: Record<string, string> = {
+  phone: "Merci d'entrer un numéro marocain valide (ex. : 0612345678).",
+  name: "Merci d'entrer votre nom complet.",
+  city: "Merci d'entrer votre ville.",
+  address: "Merci d'entrer votre adresse.",
+  size: "Merci de choisir une taille.",
+};
+const FR_FIELD = "Merci de remplir ce champ.";
+const FR_FORM = "Une erreur est survenue, merci de réessayer.";
+
+function toFrench(errors: OrderErrors): OrderErrors {
+  const out: OrderErrors = {};
+  for (const [k, v] of Object.entries(errors)) {
+    if (v) out[k] = k === "form" ? FR_FORM : (FR_ERRORS[k] ?? FR_FIELD);
+  }
+  return out;
+}
+
 /**
  * Logique du formulaire de commande, sans mise en page : chaque design l'habille à sa façon.
  * Téléphone normalisé (chiffres arabes, espaces…), validation commune, envoi puis page merci.
@@ -20,7 +39,13 @@ export function useOrderForm(product: Product, content: ProductContent, offerId:
   const [values, setValues] = useState<Record<string, string>>({});
   const [size, setSizeState] = useState<string | undefined>();
   const [honeypot, setHoneypot] = useState("");
-  const [errors, setErrors] = useState<OrderErrors>({});
+  const [errors, setRawErrors] = useState<OrderErrors>({});
+  const fr = content.lang === "fr";
+  const setErrors = (next: OrderErrors | ((old: OrderErrors) => OrderErrors)) =>
+    setRawErrors((old) => {
+      const v = typeof next === "function" ? next(old) : next;
+      return fr ? toFrench(v) : v;
+    });
   const [sending, setSending] = useState(false);
 
   function update(field: FormField, value: string) {
@@ -83,7 +108,7 @@ export function useOrderForm(product: Product, content: ProductContent, offerId:
         value: offer.price,
         quantity: offer.qty,
       }, phone ?? "");
-      router.push(`/merci/?ref=${encodeURIComponent(data.ref)}`);
+      router.push(`/merci/?ref=${encodeURIComponent(data.ref)}${fr ? "&l=fr" : ""}`);
     } catch {
       setErrors({ form: "وقع خطأ في الاتصال، المرجو المحاولة مرة أخرى." });
       setSending(false);

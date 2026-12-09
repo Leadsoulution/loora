@@ -13,29 +13,62 @@ import "./sprout.css";
 // Design « Sprout » (clair, menthe, joyeux) pour les objets qui « parlent » : le pot qui montre
 // l'humeur de la plante (capteur planté dans la terre). Textes, offres, photos et sections viennent du dashboard ;
 // seuls ces textes fixes et les 4 statuts animés appartiennent au design.
-const TOP = "🌱 توصيل مجاني لجميع المدن · الدفع عند الاستلام";
-const FORM_TITLE = "اطلب دابا وخلّص فاش توصلك";
-const SUBMIT = "تأكيد الطلب";
-const TRUST = ["💵 الدفع عند الاستلام", "🚚 توصيل مجاني", "🔁 استبدال سهل"];
-const PLACEHOLDERS: Record<string, string> = {
-  name: "الاسم الكامل",
-  phone: "06 00 00 00 00",
-  city: "المدينة",
-  address: "العنوان",
+const TEXT = {
+  ar: {
+    top: "🌱 توصيل مجاني لجميع المدن · الدفع عند الاستلام",
+    formTitle: "اطلب دابا وخلّص فاش توصلك",
+    submit: "تأكيد الطلب",
+    sending: "جاري تسجيل الطلب...",
+    trust: ["💵 الدفع عند الاستلام", "🚚 توصيل مجاني", "🔁 استبدال سهل"],
+    placeholders: { name: "الاسم الكامل", phone: "06 00 00 00 00", city: "المدينة", address: "العنوان" } as Record<string, string>,
+    photo: "صورة",
+    moodsPill: "4 حالات",
+    moodsTitle: "النبتة ديالك",
+    moodsHighlight: "كتقول ليك شنو بغات",
+    moodsText: "الشاشة كتبدّل الوجه حسب الحالة: ما بقيتيش تخمّن واش خاصها الما ولا الضو.",
+    moodsCta: "بغيتها لنبتتي 🌿",
+    moods: {
+      soif: ["عطشانة", "التربة ناشفة: الوقت باش تسقيها."],
+      sombre: ["محتاجة الضو", "البلاصة مظلمة بزاف: قرّبها من الشرجم."],
+      froid: ["بردانة", "الجو بارد عليها: بعّدها من البرد والكليماتيزور."],
+      content: ["فرحانة", "كلشي مزيان: الما والضو والحرارة مناسبين."],
+    } as Record<string, [string, string]>,
+    dh: (n: number) => `${n} درهم`,
+  },
+  fr: {
+    top: "🌱 Livraison gratuite partout au Maroc · Paiement à la livraison",
+    formTitle: "Commandez maintenant, payez à la livraison",
+    submit: "Confirmer la commande",
+    sending: "Enregistrement de la commande...",
+    trust: ["💵 Paiement à la livraison", "🚚 Livraison gratuite", "🔁 Échange facile"],
+    placeholders: { name: "Nom complet", phone: "06 00 00 00 00", city: "Ville", address: "Adresse" } as Record<string, string>,
+    photo: "Photo",
+    moodsPill: "4 humeurs",
+    moodsTitle: "Votre plante",
+    moodsHighlight: "vous dit ce qu'elle veut",
+    moodsText: "L'écran change de visage selon son état : plus besoin de deviner si elle a besoin d'eau ou de lumière.",
+    moodsCta: "Je le veux pour ma plante 🌿",
+    moods: {
+      soif: ["Assoiffée", "La terre est sèche : c'est le moment de l'arroser."],
+      sombre: ["Manque de lumière", "L'endroit est trop sombre : rapprochez-la de la fenêtre."],
+      froid: ["A froid", "Il fait trop froid pour elle : éloignez-la du froid et de la clim."],
+      content: ["Heureuse", "Tout va bien : l'eau, la lumière et la température sont parfaites."],
+    } as Record<string, [string, string]>,
+    dh: (n: number) => `${n} DH`,
+  },
 };
+type Text = (typeof TEXT)["ar"];
 const CARD_ICONS = ["💧", "☀️", "🌡️", "😊", "🔋", "🎁"];
 
-/** Les 4 humeurs que le capteur affiche, avec leur animation et ce qu'il faut faire */
+/** Les 4 humeurs que le capteur affiche, avec leur animation (nom et conseil dans TEXT) */
 const MOODS = [
-  { id: "soif", color: "#ff8a3d", soft: "#fff1e6", name: "عطشانة", tip: "التربة ناشفة: الوقت باش تسقيها." },
-  { id: "sombre", color: "#7c4ddb", soft: "#f1eafd", name: "محتاجة الضو", tip: "البلاصة مظلمة بزاف: قرّبها من الشرجم." },
-  { id: "froid", color: "#3b7bf0", soft: "#e8f0fe", name: "بردانة", tip: "الجو بارد عليها: بعّدها من البرد والكليماتيزور." },
-  { id: "content", color: "#2fb37f", soft: "#e4f7ef", name: "فرحانة", tip: "كلشي مزيان: الما والضو والحرارة مناسبين." },
+  { id: "soif", color: "#ff8a3d", soft: "#fff1e6" },
+  { id: "sombre", color: "#7c4ddb", soft: "#f1eafd" },
+  { id: "froid", color: "#3b7bf0", soft: "#e8f0fe" },
+  { id: "content", color: "#2fb37f", soft: "#e4f7ef" },
 ];
 
-const baloo = Baloo_Bhaijaan_2({ subsets: ["arabic"], weight: ["500", "700", "800"], variable: "--font-sprout", preload: false });
-
-const dh = (n: number) => `${n} درهم`;
+const baloo = Baloo_Bhaijaan_2({ subsets: ["arabic", "latin"], weight: ["500", "700", "800"], variable: "--font-sprout", preload: false });
 
 type Art = React.ComponentProps<typeof Media>["art"];
 type Go = (e?: React.MouseEvent) => void;
@@ -49,6 +82,8 @@ export function SproutView({ product, content }: { product: Product; content: Pr
   const [offerId, setOfferId] = useState(offers[0].id);
   const offer = offers.find((o) => o.id === offerId) ?? offers[0];
   const discount = content.compareAt > content.price ? Math.round((1 - content.price / content.compareAt) * 100) : 0;
+  const t = TEXT[content.lang] ?? TEXT.ar;
+  const { dh } = t;
 
   const goToOrder: Go = (e) => {
     e?.preventDefault();
@@ -57,8 +92,8 @@ export function SproutView({ product, content }: { product: Product; content: Pr
   };
 
   return (
-    <div className={`sprout-page ${baloo.variable}`} dir="rtl" lang="ar">
-      <div className="sp-top">{TOP}</div>
+    <div className={`sprout-page ${baloo.variable}`} dir={content.lang === "fr" ? "ltr" : "rtl"} lang={content.lang}>
+      <div className="sp-top">{t.top}</div>
 
       <section className="sp-hero">
         <div className="sp-wrap sp-hero-grid">
@@ -75,7 +110,7 @@ export function SproutView({ product, content }: { product: Product; content: Pr
                     type="button"
                     className={current === i ? "on" : ""}
                     onClick={() => setView(i)}
-                    aria-label={`صورة ${i + 1}`}
+                    aria-label={`${t.photo} ${i + 1}`}
                   >
                     <Media src={src} art={art} thumb />
                   </button>
@@ -108,7 +143,7 @@ export function SproutView({ product, content }: { product: Product; content: Pr
               </ul>
             )}
 
-            <SproutOrderForm product={product} content={content} offerId={offer.id} total={offer.price}>
+            <SproutOrderForm product={product} content={content} offerId={offer.id} total={offer.price} t={t}>
               <div className={`sp-offers ${offers.length === 3 ? "sp-offers--3" : ""}`} role="radiogroup">
                 {offers.map((o) => {
                   const was = o.qty * content.price;
@@ -139,7 +174,7 @@ export function SproutView({ product, content }: { product: Product; content: Pr
         </div>
       </section>
 
-      <MoodBoard onCta={goToOrder} />
+      <MoodBoard onCta={goToOrder} t={t} />
 
       {groupSections(content.sections).map((block, i) =>
         Array.isArray(block) ? (
@@ -170,7 +205,7 @@ export function SproutView({ product, content }: { product: Product; content: Pr
 
 /* ------------------------------------------------------------ Les 4 humeurs */
 
-function MoodBoard({ onCta }: { onCta: Go }) {
+function MoodBoard({ onCta, t }: { onCta: Go; t: Text }) {
   const [index, setIndex] = useState(0);
   const [touched, setTouched] = useState(false);
   const mood = MOODS[index];
@@ -186,11 +221,11 @@ function MoodBoard({ onCta }: { onCta: Go }) {
     <section className="sp-moods" style={{ "--c": mood.color, "--soft": mood.soft } as React.CSSProperties}>
       <div className="sp-wrap">
         <div className="sp-head">
-          <span className="sp-pill">4 حالات</span>
+          <span className="sp-pill">{t.moodsPill}</span>
           <h2>
-            النبتة ديالك <span>كتقول ليك شنو بغات</span>
+            {t.moodsTitle} <span>{t.moodsHighlight}</span>
           </h2>
-          <p>الشاشة كتبدّل الوجه حسب الحالة: ما بقيتيش تخمّن واش خاصها الما ولا الضو.</p>
+          <p>{t.moodsText}</p>
         </div>
 
         <div className="sp-mood-grid">
@@ -200,7 +235,7 @@ function MoodBoard({ onCta }: { onCta: Go }) {
               <img
                 key={m.id}
                 src={`/plant/${m.id}.webp`}
-                alt={i === index ? m.name : ""}
+                alt={i === index ? t.moods[m.id][0] : ""}
                 className={i === index ? "on" : ""}
                 width={360}
                 height={360}
@@ -226,16 +261,16 @@ function MoodBoard({ onCta }: { onCta: Go }) {
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element -- animations fixes du design */}
                   <img src={`/plant/${m.id}.webp`} alt="" width={56} height={56} loading="lazy" />
-                  <span>{m.name}</span>
+                  <span>{t.moods[m.id][0]}</span>
                 </button>
               ))}
             </div>
             <div className="sp-mood-tip" aria-live="polite">
-              <b>{mood.name}</b>
-              <p>{mood.tip}</p>
+              <b>{t.moods[mood.id][0]}</b>
+              <p>{t.moods[mood.id][1]}</p>
             </div>
             <a className="sp-cta" href="#spOrder" onClick={onCta}>
-              بغيتها لنبتتي 🌿
+              {t.moodsCta}
             </a>
           </div>
         </div>
@@ -251,12 +286,14 @@ function SproutOrderForm({
   content,
   offerId,
   total,
+  t,
   children,
 }: {
   product: Product;
   content: ProductContent;
   offerId: string;
   total: number;
+  t: Text;
   /** Choix de l'offre, en tête du formulaire */
   children: React.ReactNode;
 }) {
@@ -266,8 +303,8 @@ function SproutOrderForm({
   return (
     <div className="sp-form-box" id="spOrder">
       <div className="sp-form-head">
-        <span>{FORM_TITLE}</span>
-        <b>{dh(total)}</b>
+        <span>{t.formTitle}</span>
+        <b>{t.dh(total)}</b>
       </div>
       <form className="sp-form" onSubmit={form.submit} noValidate>
         {children}
@@ -299,7 +336,7 @@ function SproutOrderForm({
             id,
             name: f.id,
             value: form.values[f.id] ?? "",
-            placeholder: PLACEHOLDERS[f.id] ?? f.label,
+            placeholder: t.placeholders[f.id] ?? f.label,
             maxLength: fieldMaxLength(f),
             className: errors[f.id] ? "sp-invalid" : "",
             "aria-invalid": !!errors[f.id],
@@ -338,11 +375,11 @@ function SproutOrderForm({
 
         {errors.form && <span className="sp-err">{errors.form}</span>}
         <button type="submit" className="sp-submit" disabled={form.sending}>
-          {form.sending ? "جاري تسجيل الطلب..." : `${SUBMIT} · ${dh(total)}`}
+          {form.sending ? t.sending : `${t.submit} · ${t.dh(total)}`}
         </button>
         <ul className="sp-trust">
-          {TRUST.map((t) => (
-            <li key={t}>{t}</li>
+          {t.trust.map((item) => (
+            <li key={item}>{item}</li>
           ))}
         </ul>
       </form>

@@ -45,6 +45,7 @@ export const PRODUCTS: Product[] = [
   { slug: "smart-plant", name: "Smart Plant", category: "colliers", metal: "argent", stone: "none", price: 250, compareAt: 350 },
   { slug: "turbo-view-pro", name: "Turbo View Pro", category: "colliers", metal: "argent", stone: "none", price: 399, compareAt: 599 },
   { slug: "sweet-spot", name: "Sweet Spot", category: "colliers", metal: "rose", stone: "none", price: 250, compareAt: 349 },
+  { slug: "smart-plant-fr", name: "Smart Plant (FR)", category: "colliers", metal: "argent", stone: "none", price: 250, compareAt: 350 },
 ];
 
 export const RING_SIZES = [48, 50, 52, 54, 56, 58];

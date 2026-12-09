@@ -183,7 +183,11 @@ export type ProductContent = {
   video: string;
   /** true = la page commence sans l'en-tête du logo LOORA */
   hideHeader: boolean;
+  /** Langue de la page : arabe (droite à gauche) ou français. Seul le design « Sprout » gère le français pour l'instant. */
+  lang: ProductLang;
 };
+
+export type ProductLang = "ar" | "fr";
 
 export type ProductDesign = "classic" | "rose" | "mood" | "onyx" | "luxe" | "sprout" | "vision" | "sweet";
 
@@ -367,6 +371,7 @@ export function defaultProductContent(product: Product): ProductContent {
     orderlyName: "",
     video: "",
     hideHeader: false,
+    lang: "ar",
     fields: DEFAULT_FIELDS.map((f) => ({ ...f })),
     sticky: { ...DEFAULT_STICKY },
     sections: [
@@ -635,6 +640,7 @@ export function cleanStore(raw: unknown): Store {
       orderlyName: str(p.orderlyName, 120).replace(/[\s,]+/g, " ").trim(),
       video: upload(p.video),
       hideHeader: p.hideHeader === true,
+      lang: pick<ProductLang>(p.lang, ["ar", "fr"], "ar"),
     };
   }
   const logo = cleanLogo(input.logo ?? {});
