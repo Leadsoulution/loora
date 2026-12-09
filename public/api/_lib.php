@@ -10,7 +10,7 @@ if (!defined('LOORA')) {
 require __DIR__ . '/config.php';
 
 /** Les 3 produits du site (voir src/lib/products.ts) */
-const LOORA_PRODUCTS = ['bague-aube', 'collier-lune-dor', 'boucles-goutte', 'magic-heart', 'snlmen', 'smart-plant', 'turbo-view-pro', 'sweet-spot', 'smart-plant-fr'];
+const LOORA_PRODUCTS = ['bague-aube', 'collier-lune-dor', 'boucles-goutte', 'magic-heart', 'snlmen', 'smart-plant', 'turbo-view-pro', 'sweet-spot', 'smart-plant-fr', 'brosse-autonettoyante'];
 
 const METAL_LABEL = [
     'or' => 'Acier inoxydable doré',

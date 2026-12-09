@@ -62,6 +62,10 @@ export const PRODUCT_AR: Record<string, { tagline: string; description: string }
     tagline: "Votre plante vous dit ce dont elle a besoin",
     description: "Un petit capteur à écran que l'on plante dans la terre, à côté de votre plante : il affiche son humeur.",
   },
+  "brosse-autonettoyante": {
+    tagline: "فرشاة نقية فكل مرة",
+    description: "فرشاة شعر كتنقّي راسها بلوية وحدة: السنان كيدخلو لداخل والشعر المحبوس كيطلع كامل، بلا تحياد بيديك.",
+  },
   "magic-heart": {
     tagline: "يتغيّر لونه مع حرارتكِ",
     description: "قلب لامع على سلسلة فضية، يتبدّل لونه بين الأزرق والوردي والأخضر والبنفسجي حسب حرارة جسمكِ والجو من حولكِ.",
