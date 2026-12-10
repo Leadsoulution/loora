@@ -348,8 +348,7 @@ export function LilacView({ product, content }: { product: Product; content: Pro
       <section className="li-sec">
         <div className="li-wrap li-mt li-mt--rev">
           <div className="li-mt-media">
-            {/* eslint-disable-next-line @next/next/no-img-element -- image fixe du design */}
-            <img src={`${L}/c11.webp`} alt={title} loading="lazy" decoding="async" />
+            <video src={`${L}/dirty.mp4`} poster={`${L}/dirty.webp`} autoPlay muted loop playsInline preload="metadata" aria-label={title} />
           </div>
           <div className="li-mt-body">
             <h2 className="li-h2">فرشاة موسخة = شعر عيان</h2>
