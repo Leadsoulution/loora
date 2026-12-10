@@ -1,6 +1,6 @@
 "use client";
 
-import { Readex_Pro } from "next/font/google";
+import { El_Messiri, IBM_Plex_Sans_Arabic } from "next/font/google";
 import { useEffect, useRef, useState } from "react";
 import { Media } from "@/components/Media";
 import type { ProductContent, Section } from "@/lib/content-types";
@@ -14,7 +14,10 @@ import "./lilac.css";
 // Titre, prix, photos, offres et questions viennent du dashboard ; les sections illustrées
 // plus bas (présentation, avantages, comparatif, mode d'emploi…) sont fixes.
 const L = "/brush";
-const readex = Readex_Pro({ subsets: ["arabic", "latin"], weight: ["400", "500", "600", "700"], variable: "--font-lilac", preload: false });
+const display = El_Messiri({ subsets: ["arabic", "latin"], weight: ["500", "600", "700"], variable: "--font-lilac-display", preload: false });
+const body = IBM_Plex_Sans_Arabic({ subsets: ["arabic", "latin"], weight: ["400", "500", "600", "700"], variable: "--font-lilac", preload: false });
+
+const MARQUEE = ["كتنقّي راسها بلوية وحدة", "والو ما كيبقى محبوس", "لجميع أنواع الشعر", "زوينة وصغيرة", "شعر ناعم وبلا تنفّاش"];
 
 const dh = (n: number) => `${n} درهم`;
 // Carrousel « en action » : 5 vidéos de démonstration puis les photos des clientes
@@ -116,7 +119,7 @@ export function LilacView({ product, content }: { product: Product; content: Pro
   };
 
   return (
-    <div className={`lilac-page ${readex.variable}`} dir="rtl" lang="ar">
+    <div className={`lilac-page ${display.variable} ${body.variable}`} dir="rtl" lang="ar">
       {/* ============ Achat ============ */}
       <section className="li-main">
         <div className="li-main-grid">
@@ -170,11 +173,6 @@ export function LilacView({ product, content }: { product: Product; content: Pro
                         {save > 0 && <s>{dh(full)}</s>}
                       </span>
                     </span>
-                    <span className="li-deal-hl">
-                      <span>• توصيل مجاني</span>
-                      <span>• الخلاص عند الاستلام</span>
-                      {o.qty > 1 && <span>• العرض صالح لمدة محدودة</span>}
-                    </span>
                   </button>
                 );
               })}
@@ -221,6 +219,22 @@ export function LilacView({ product, content }: { product: Product; content: Pro
           </div>
         </div>
       </section>
+
+      {/* ============ Bandeau défilant ============ */}
+      <div className="li-marquee" aria-hidden>
+        <div className="li-marquee-track">
+          {[0, 1].map((k) => (
+            <div key={k} className="li-marquee-content">
+              {MARQUEE.map((m) => (
+                <span key={m}>
+                  {m}
+                  <em>✦</em>
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
 
       <Carousel name={content.name} />
 
