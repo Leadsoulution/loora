@@ -1,7 +1,7 @@
 "use client";
 
 import { Readex_Pro } from "next/font/google";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Media } from "@/components/Media";
 import type { ProductContent, Section } from "@/lib/content-types";
 import { fieldMaxLength } from "@/lib/order";
@@ -17,7 +17,11 @@ const L = "/brush";
 const readex = Readex_Pro({ subsets: ["arabic", "latin"], weight: ["400", "500", "600", "700"], variable: "--font-lilac", preload: false });
 
 const dh = (n: number) => `${n} درهم`;
-const CAROUSEL = Array.from({ length: 11 }, (_, i) => `${L}/c${String(i + 1).padStart(2, "0")}.webp`);
+// Carrousel « en action » : 5 vidéos de démonstration puis les photos des clientes
+const CAROUSEL = [
+  ...Array.from({ length: 5 }, (_, i) => ({ video: `${L}/v${i + 1}.mp4`, src: `${L}/v${i + 1}.webp` })),
+  ...Array.from({ length: 11 }, (_, i) => ({ video: "", src: `${L}/c${String(i + 1).padStart(2, "0")}.webp` })),
+];
 
 const ICONS = {
   heart: "M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0112 7.2a4.3 4.3 0 017.5 2.6C19.5 15.4 12 20 12 20z",
@@ -224,8 +228,7 @@ export function LilacView({ product, content }: { product: Product; content: Pro
       <section className="li-sec">
         <div className="li-wrap li-mt">
           <div className="li-mt-media li-mt-media--tall">
-            {/* eslint-disable-next-line @next/next/no-img-element -- image fixe du design */}
-            <img src={`${L}/c10.webp`} alt={title} loading="lazy" decoding="async" />
+            <LazyVideo src={`${L}/meet.mp4`} poster={`${L}/meet.webp`} label={title} />
           </div>
           <div className="li-mt-body">
             <p className="li-eyebrow">تعرّفي على الفرشاة</p>
@@ -348,7 +351,7 @@ export function LilacView({ product, content }: { product: Product; content: Pro
       <section className="li-sec">
         <div className="li-wrap li-mt li-mt--rev">
           <div className="li-mt-media">
-            <video src={`${L}/dirty.mp4`} poster={`${L}/dirty.webp`} autoPlay muted loop playsInline preload="metadata" aria-label={title} />
+            <LazyVideo src={`${L}/dirty.mp4`} poster={`${L}/dirty.webp`} label={title} />
           </div>
           <div className="li-mt-body">
             <h2 className="li-h2">فرشاة موسخة = شعر عيان</h2>
@@ -457,7 +460,35 @@ function Gallery({ images, art, alt }: { images: string[]; art: Art; alt: string
   );
 }
 
-/* ------------------------------------------------------------ Photos en carrousel */
+/* ------------------------------------------------------------ Vidéo muette en boucle, chargée et lue seulement à l'écran */
+
+function LazyVideo({ src, poster, label }: { src: string; poster: string; label: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [load, setLoad] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setLoad(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setLoad(true);
+          el.play().catch(() => {});
+        } else {
+          el.pause();
+        }
+      },
+      { rootMargin: "200px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return <video ref={ref} src={load ? src : undefined} poster={poster} muted loop playsInline autoPlay={load} preload="none" aria-label={label} />;
+}
+
+/* ------------------------------------------------------------ Photos et vidéos en carrousel */
 
 function Carousel({ name }: { name: string }) {
   const track = useRef<HTMLDivElement>(null);
@@ -481,10 +512,14 @@ function Carousel({ name }: { name: string }) {
         </div>
       </div>
       <div ref={track} className="li-car-track">
-        {CAROUSEL.map((src, i) => (
-          <div key={src} className="li-car-card">
-            {/* eslint-disable-next-line @next/next/no-img-element -- photos fixes du design */}
-            <img src={src} alt={`${name} ${i + 1}`} loading="lazy" decoding="async" />
+        {CAROUSEL.map((c, i) => (
+          <div key={c.src} className="li-car-card">
+            {c.video ? (
+              <LazyVideo src={c.video} poster={c.src} label={`${name} ${i + 1}`} />
+            ) : (
+              /* eslint-disable-next-line @next/next/no-img-element -- photos fixes du design */
+              <img src={c.src} alt={`${name} ${i + 1}`} loading="lazy" decoding="async" />
+            )}
           </div>
         ))}
       </div>
