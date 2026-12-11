@@ -16,6 +16,7 @@ import { RoseView } from "./rose/RoseView";
 import { SproutView } from "./sprout/SproutView";
 import { SweetView } from "./sweet/SweetView";
 import { LilacView } from "./lilac/LilacView";
+import { OtoView } from "./oto/OtoView";
 import { VisionView } from "./vision/VisionView";
 
 export type ProductPageData = { logo: Logo; theme: Theme; content: ProductContent; pixels: Pixels };
@@ -72,6 +73,7 @@ export function ProductPage({ slug, initial }: { slug: string; initial?: Product
 export function ProductBody({ product, content, theme }: { product: Product; content: ProductContent; theme: Theme }) {
   if (content.design === "sweet") return <SweetView product={product} content={content} />;
   if (content.design === "lilac") return <LilacView product={product} content={content} />;
+  if (content.design === "oto") return <OtoView product={product} content={content} />;
   if (content.design === "vision") return <VisionView product={product} content={content} />;
   if (content.design === "sprout") return <SproutView product={product} content={content} />;
   if (content.design === "luxe") return <LuxeView product={product} content={content} />;
