@@ -1,9 +1,9 @@
 :HL["/_next/static/chunks/2tzvpl70sthuw.css","style"]
 :HL["/_next/static/media/4fb4363ca5982ca4-s.p.40_3w74kn95bo.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/chunks/1rq8hdm7n11g2.css","style"]
-:HL["/_next/static/chunks/36og_md8q3asm.css","style"]
+:HL["/_next/static/chunks/3ug772c6cw-_3.css","style"]
 4:[["children",{"s":"__PAGE__","h":160}]]
 3:[["children",{"s":{"n":"slug","t":"d","k":"sweet-spot","s":[]},"h":65632,"c":"$Q4"}]]
 2:[["children",{"s":"produit","h":131168,"c":"$Q3"}]]
 1:[["children",{"s":"(site)","h":131168,"c":"$Q2"}]]
-0:{"b":"aa4eed023f5b4a05d7da25ce6bfd17cc1c5566fa","t":{"t":{"s":"","h":131152,"c":"$Q1"}}}
+0:{"b":"36d72a1a7a5e8c5fe9ecfdf5a6d5e6be88b399bb","t":{"t":{"s":"","h":131152,"c":"$Q1"}}}
