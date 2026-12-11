@@ -48,6 +48,7 @@ export const PRODUCTS: Product[] = [
   { slug: "smart-plant-fr", name: "Smart Plant (FR)", category: "colliers", metal: "argent", stone: "none", price: 250, compareAt: 350 },
   { slug: "brosse-autonettoyante", name: "Brosse autonettoyante", category: "colliers", metal: "argent", stone: "none", price: 250, compareAt: 299 },
   { slug: "soin-auditif", name: "Appareil lumière rouge oreilles", category: "colliers", metal: "argent", stone: "none", price: 299, compareAt: 499 },
+  { slug: "mousse-epilation", name: "Mousse épilatoire douce", category: "colliers", metal: "argent", stone: "none", price: 199, compareAt: 299 },
 ];
 
 export const RING_SIZES = [48, 50, 52, 54, 56, 58];
