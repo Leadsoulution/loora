@@ -189,7 +189,7 @@ export type ProductContent = {
 
 export type ProductLang = "ar" | "fr";
 
-export type ProductDesign = "classic" | "rose" | "mood" | "onyx" | "luxe" | "sprout" | "vision" | "sweet" | "lilac" | "oto" | "silk";
+export type ProductDesign = "classic" | "rose" | "mood" | "onyx" | "luxe" | "sprout" | "vision" | "sweet" | "lilac" | "oto" | "silk" | "hush";
 
 export const PRODUCT_DESIGNS: { value: ProductDesign; label: string; hint: string }[] = [
   { value: "classic", label: "Classique", hint: "Fiche LOORA aux couleurs du thème" },
@@ -205,6 +205,7 @@ export const PRODUCT_DESIGNS: { value: ProductDesign; label: string; hint: strin
   { value: "lilac", label: "Lilas (beauté)", hint: "Page lavande et blanc : galerie, offres, formulaire, photos, présentation, avantages, comparatif, mode d'emploi" },
   { value: "oto", label: "Oto (bien-être)", hint: "Page bleu nuit, blanc et rouge : galerie, offres, formulaire, vidéos, fonctionnement, moments, mode d'emploi, comparatif" },
   { value: "silk", label: "Silk (soin du corps)", hint: "Page sable, pêche et violet : galerie, offres, formulaire, vidéos, zones, mode d'emploi, avantages, comparatif" },
+  { value: "hush", label: "Hush (sommeil)", hint: "Page bleu nuit et bleu électrique : galerie, offres, formulaire, vidéos, fonctionnement, niveaux, avantages, comparatif" },
   { value: "vision", label: "Vision (tech)", hint: "Page noir, blanc et gris, style technologie premium : galerie à glisser, lots, grille des fonctions" },
   { value: "luxe", label: "Luxe clair", hint: "Page ivoire, noir et or, style boutique de luxe : galerie à glisser, offres élégantes" },
 ];
@@ -637,7 +638,7 @@ export function cleanStore(raw: unknown): Store {
       fields: cleanFields(p.fields),
       sticky: cleanSticky(p.sticky),
       sections: Array.isArray(p.sections) ? p.sections.slice(0, 20).map(cleanSection) : base.sections,
-      design: pick<ProductDesign>(p.design, ["classic", "rose", "mood", "onyx", "luxe", "sprout", "vision", "sweet", "lilac", "oto", "silk"], "classic"),
+      design: pick<ProductDesign>(p.design, ["classic", "rose", "mood", "onyx", "luxe", "sprout", "vision", "sweet", "lilac", "oto", "silk", "hush"], "classic"),
       sku: str(p.sku, 40).replace(/[^\w.-]/g, ""),
       // Une virgule couperait le produit en deux lignes dans Orderly
       orderlyName: str(p.orderlyName, 120).replace(/[\s,]+/g, " ").trim(),
