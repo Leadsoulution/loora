@@ -185,6 +185,8 @@ export type ProductContent = {
   hideHeader: boolean;
   /** Langue de la page : arabe (droite à gauche) ou français. Seul le design « Sprout » gère le français pour l'instant. */
   lang: ProductLang;
+  /** Couleurs propres à cette fiche (design classique), à la place des couleurs générales du site ; vide = couleurs générales */
+  colors: Partial<Theme>;
 };
 
 export type ProductLang = "ar" | "fr";
@@ -376,6 +378,7 @@ export function defaultProductContent(product: Product): ProductContent {
     video: "",
     hideHeader: false,
     lang: "ar",
+    colors: {},
     fields: DEFAULT_FIELDS.map((f) => ({ ...f })),
     sticky: { ...DEFAULT_STICKY },
     sections: [
@@ -601,6 +604,17 @@ function cleanLogo(l: Record<string, unknown>): Logo {
   };
 }
 
+/** Couleurs d'une fiche : seules les clés connues, en #rrggbb */
+function cleanColors(v: unknown): Partial<Theme> {
+  if (!v || typeof v !== "object") return {};
+  const out: Partial<Theme> = {};
+  for (const k of Object.keys(DEFAULT_THEME) as (keyof Theme)[]) {
+    const c = (v as Record<string, unknown>)[k];
+    if (typeof c === "string" && /^#[0-9a-f]{6}$/i.test(c)) out[k] = c;
+  }
+  return out;
+}
+
 export function cleanStore(raw: unknown): Store {
   const input = (raw ?? {}) as {
     logo?: Record<string, unknown>;
@@ -645,6 +659,7 @@ export function cleanStore(raw: unknown): Store {
       video: upload(p.video),
       hideHeader: p.hideHeader === true,
       lang: pick<ProductLang>(p.lang, ["ar", "fr"], "ar"),
+      colors: cleanColors(p.colors),
     };
   }
   const logo = cleanLogo(input.logo ?? {});

@@ -86,6 +86,6 @@ export function ProductBody({ product, content, theme }: { product: Product; con
   return content.design === "rose" ? (
     <RoseView product={product} content={content} />
   ) : (
-    <ProductView product={product} content={content} theme={theme} />
+    <ProductView product={product} content={content} theme={{ ...theme, ...content.colors }} />
   );
 }
